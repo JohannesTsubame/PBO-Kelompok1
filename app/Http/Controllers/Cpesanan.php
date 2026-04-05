@@ -18,12 +18,38 @@ class Cpesanan extends Controller
 
     public function save(Request $request) {
         $pesanan = new Mpesanan();
-        $pesanan->id_barang = $request->id_barang;
-        $pesanan->nama = $request->nama;
-        $pesanan->varian = $request->varian;
-        $pesanan->harga_beli = $request->harga_beli;
-        $pesanan->harga_jual = $request->harga_jual;
+        $pesanan->id_pesanan = $request->id_pesanan;
+        $pesanan->id_pelanggan = $request->id_pelanggan;
+        $pesanan->id_barang = $request->id_pelanggan;
+        $pesanan->qty = $request->qty;
+        $pesanan->tgl_pesan = $request->tgl_pesan;
+        $pesanan->save();
 
         return redirect()->route("pesanan.index")->with("Sukses");
+    }
+
+    public function edit($id) {
+        $pesanan = Mpesanan::FindOrFail($id);
+        
+        return view("pesanan.edit", compact("pesanan"));
+    }
+
+    public function update(Request $request, $id) {
+        $pesanan = Mpesanan::FindOrFail($id);
+        $pesanan->id_pesanan = $request->id_pesanan;
+        $pesanan->id_pelanggan = $request->id_pelanggan;
+        $pesanan->id_barang = $request->id_pelanggan;
+        $pesanan->qty = $request->qty;
+        $pesanan->tgl_pesan = $request->tgl_pesan;
+        $pesanan->save();
+
+        return redirect()->route("pesanan.index")->with("Sukses");
+    }
+
+    public function delete($id) {
+        $pesanan = Mpesanan::FindOrFail($id);
+        $pesanan->delete();
+
+        return redirect()->route("pesanan.index")->with("Sukses, Berhasil Terhapus");
     }
 }

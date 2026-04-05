@@ -6,6 +6,7 @@ use App\Http\Controllers\Cdashboard;
 use App\Http\Controllers\Cbarang;
 use App\Http\Controllers\Cpembeli;
 use App\Http\Controllers\Csupplier;
+use App\Http\Controllers\Cpesanan;
 
 Route::get('/', function () {
     return view('welcome');
@@ -31,3 +32,10 @@ Route::post("/supplier/save", [Csupplier::class, "save"])->name("supplier.save")
 Route::get("/supplier/{id}/edit", [Csupplier::class, "edit"])->name("supplier.edit");
 Route::put("/supplier/{id}/update", [Csupplier::class, "update"])->name("supplier.update");
 Route::delete("/supplier/{id}/delete", [Csupplier::class, "delete"])->name("supplier.delete");
+
+Route::get("/pesanan", [Cpesanan::class, "index"])->name("pesanan.index");
+Route::get("/pesanan/add", [Cpesanan::class, "add"])->name("pesanan.add");
+Route::post("/pesanan/save", [Cpesanan::class, "save"])->name("pesanan.save");
+Route::get("/pesanan/{id}/edit", [Cpesanan::class, "edit"])->name("pesanan.edit");
+Route::put("/pesanan/{id}/update", [Cpesanan::class, "update"])->name("pesanan.update");
+Route::delete("/pesanan/{id}/delete", [Cpesanan::class, "delete"])->name("pesanan.delete");

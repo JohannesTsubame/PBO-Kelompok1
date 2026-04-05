@@ -29,7 +29,7 @@ class Csupplier extends Controller
     }
 
     public function edit($id) {
-        $supplier = Msupllier::FindOrFail($id);
+        $supplier = Msupplier::FindOrFail($id);
         return view("supplier.edit", compact("supplier"));
     }
 
