@@ -6,15 +6,15 @@
 
 <div class="TopBar">
     <a href="{{route('barang.index')}}" style="padding-left: 25px">Barang</a>
-    <a {{--href="{{route('.index')}}"--}}>Pesanan</a>
-    <a {{--href="{{route('.index')}}"   --}}>Pembelian</a>
+    <a href="{{route('pesanan.index')}}">Pesanan</a>
+    <a href="{{route('pembelian.index')}}"  >Pembelian</a>
     <a href="{{route('pembeli.index')}}">Pembeli</a>
     <a href="{{route('supplier.index')}}">Supplier</a>
 </div>
 
 <div class="Main">
 <div class ="Header">
-    <h1>TABLE Pembeli :</h1>
+    <h1>TABLE PEMBELI :</h1>
 
     <form action="{{ route('pembeli.add') }}" class="AddData" >
         <input type="submit" value="Add Data" >

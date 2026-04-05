@@ -7,6 +7,7 @@ use App\Http\Controllers\Cbarang;
 use App\Http\Controllers\Cpembeli;
 use App\Http\Controllers\Csupplier;
 use App\Http\Controllers\Cpesanan;
+use App\Http\Controllers\Cpembelian;    
 
 Route::get('/', function () {
     return view('welcome');
@@ -39,3 +40,10 @@ Route::post("/pesanan/save", [Cpesanan::class, "save"])->name("pesanan.save");
 Route::get("/pesanan/{id}/edit", [Cpesanan::class, "edit"])->name("pesanan.edit");
 Route::put("/pesanan/{id}/update", [Cpesanan::class, "update"])->name("pesanan.update");
 Route::delete("/pesanan/{id}/delete", [Cpesanan::class, "delete"])->name("pesanan.delete");
+
+Route::get("/pembelian", [Cpembelian::class, "index"])->name("pembelian.index");
+Route::get("/pembelian/add", [Cpembelian::class, "add"])->name("pembelian.add");
+Route::post("/pembelian/save", [Cpembelian::class, "save"])->name("pembelian.save");
+Route::get("/pembelian/{id}/edit", [Cpembelian::class, "edit"])->name("pembelian.edit");
+Route::put("/pembelian/{id}/update", [Cpembelian::class, "update"])->name("pembelian.update");
+Route::delete("/pembelian/{id}/delete", [Cpembelian::class, "delete"])->name("pembelian.delete");
