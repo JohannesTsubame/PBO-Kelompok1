@@ -18,24 +18,36 @@
     <h2>ID Barang : </h2>
     <input type="text" name="id_barang" style="width: 100%" required>
     @error('id_barang')
-        {{$message}}        
+        ID Barang Maksimal 6 Karakter dan Tidak Sama Dengan ID Lain
     @enderror
     <br/>
 
     <h2>Nama : </h2>
     <input type="text" name="nama" style="width: 100%" required>
+    @error('nama')
+        Nama Minimal 3 Karakter dan Hanya Huruf Alfabet
+    @enderror
     <br/>
 
     <h2>Varian : </h2>
     <input type = "text" name="varian" style="width: 100%" required>
+    @error('varian')
+        {{$message}}        
+    @enderror
     <br/>
 
     <h2>Harga Beli (Rp) :</h2>
     <input type="number" name="harga_beli" required>
+    @error('harga_beli')
+        Harga Minimal Rp 1.000,00        
+    @enderror
     <br/>
 
     <h2>Harga Jual (Rp) :</h2>
     <input type="number" name="harga_jual" required>
+    @error('harga_jual')
+        Harga Minimal Rp 1.000,00          
+    @enderror
     <br/>
 
     <button type="submit">Save Data</button>

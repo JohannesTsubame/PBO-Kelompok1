@@ -18,25 +18,44 @@
     @csrf
     @method("PUT")
     <h2>ID Barang : </h2>
-    <input type="text" name="id_barang" required readonly value="{{old('id_barang', $barang->id_barang)}}">
-    <br/>
+    <input type="text" name="id_barang" required value="{{old('id_barang', $barang->id_barang)}}">
+    <div class="error" style="margin-top: 10px">
+    @error('id_barang')
+        ID Barang Maksimal 6 Karakter dan Tidak Sama Dengan ID Lain      
+    @enderror
+    </div>
 
     <h2>Nama : </h2>
     <input type="text" name="nama" required value="{{old('nama', $barang->nama)}}">
-    <br/>
+    <div class="error" style="margin-top: 10px">
+    @error('nama')
+        Nama Minimal 3 Karakter dan Hanya Huruf Alfabet
+    @enderror
+    </div>
+    
 
     <h2>Varian : </h2>
     <input type = "text" name="varian" required value="{{old('varian', $barang->varian)}}">
-    <br/>
+    @error('varian')
+        {{$message}}        
+    @enderror
 
     <h2>Harga Beli (Rp) :</h2>
     <input type="number" name="harga_beli" required value="{{old('harga_beli', $barang->harga_beli)}}">
-    <br/>
-
+    <div class="error" style="margin-top: 10px">
+    @error('harga_beli')
+        Harga Minimal Rp 1.000,00        
+    @enderror
+    </div>
+    
     <h2>Harga Jual (Rp) :</h2>
     <input type="number" name="harga_jual" required value="{{old('harga_jual', $barang->harga_jual)}}">
-    <br/>
-
+    <div class="error" style="margin-top: 10px">
+    @error('harga_jual')
+        Harga Minimal Rp 1.000,00        
+    @enderror
+    </div>
+    
     <button type="submit">Save Data</button>
 </form>
 </div>

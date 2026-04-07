@@ -17,7 +17,10 @@ class Cpembeli extends Controller
     }
 
     public function save(Request $request) {
-
+        $request->validate([
+            "id_pembeli" => "unique:Pembeli,id_pembeli|max:6|required",
+            "nama" => "string|min:3|regex:/^[\pL\s]+$/u"
+        ]);
         
         $pembeli = new Mpembeli();
         $pembeli->id_pembeli = $request->id_pembeli;
@@ -39,6 +42,12 @@ class Cpembeli extends Controller
 
     public function update(Request $request, $id) {
         $pembeli = Mpembeli::FindOrFail($id);
+
+        $request->validate([
+            "id_barang" => "max:6|required|unique:Pembeli,id_pembeli," . $pembeli->id,
+            "nama" => "string|min:3|regex:/^[\pL\s]+$/u",
+        ]);
+
         $pembeli->id_pembeli = $request->id_pembeli;
         $pembeli->nama = $request->nama;
         $pembeli->jns_kelamin = $request->jns_kelamin;

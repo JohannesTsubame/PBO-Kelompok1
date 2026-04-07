@@ -18,8 +18,10 @@ class Cbarang extends Controller
 
     public function save(Request $request) {
         $request->validate([
-            "id_barang" => "unique:Barang,id_barang",
-            "nama" => "string|min:5"
+            "id_barang" => "unique:Barang,id_barang|max:6|required",
+            "nama" => "string|min:3|regex:/^[\pL\s]+$/u",
+            "harga_beli" => "integer|min:1000",
+            "harga_jual" => "integer|min:1000"
         ]);
 
         $barang = new Mbarang();
@@ -39,9 +41,15 @@ class Cbarang extends Controller
     }
 
     public function update(Request $request, $id) {
-        $request->validate(['nama'  => 'required|regex:/^[\pL\s]+$/u',]);
 
-        $barang = Mbarang::FindorFail($id);
+        $barang = Mbarang::FindorFail($id); 
+
+        $request->validate([
+            "id_barang" => "max:6|required|unique:Barang,id_barang," . $barang->id,
+            "nama" => "string|min:3|regex:/^[\pL\s]+$/u",
+            "harga_beli" => "integer|min:1000",
+            "harga_jual" => "integer|min:1000"
+        ]);
 
         $barang->id_barang = $request->id_barang;
         $barang->nama = $request->nama;

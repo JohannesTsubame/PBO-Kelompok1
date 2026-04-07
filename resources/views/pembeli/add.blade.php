@@ -19,11 +19,21 @@
     <div class="form-group">
         <h2>ID Pembeli :</h2>
         <input type="text" name="id_pembeli" required>
+        <div class="error" style="margin-top: 10px">
+            @error("id_pembeli")
+                {{$message}}
+            @enderror
+        </div>
     </div>
 
     <div class="form-group">
         <h2>Nama :</h2>
         <input type="text" name="nama" required>
+        <div class="error" style="margin-top: 10px">
+            @error("nama")
+                {{$message}}
+            @enderror
+        </div>
     </div>
 
     <div class="form-group">
@@ -49,7 +59,6 @@
         <input type="date" name="tgl_lahir" required>
     </div>
 
-    <!-- Full width -->
     <div class="form-group full">
         <h2>Alamat :</h2>
         <textarea name="alamat" required></textarea>
