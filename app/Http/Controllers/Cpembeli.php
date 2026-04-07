@@ -17,6 +17,8 @@ class Cpembeli extends Controller
     }
 
     public function save(Request $request) {
+
+        
         $pembeli = new Mpembeli();
         $pembeli->id_pembeli = $request->id_pembeli;
         $pembeli->nama = $request->nama;

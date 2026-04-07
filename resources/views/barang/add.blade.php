@@ -17,6 +17,9 @@
     @csrf
     <h2>ID Barang : </h2>
     <input type="text" name="id_barang" style="width: 100%" required>
+    @error('id_barang')
+        {{$message}}        
+    @enderror
     <br/>
 
     <h2>Nama : </h2>

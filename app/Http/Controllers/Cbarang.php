@@ -17,6 +17,11 @@ class Cbarang extends Controller
     }
 
     public function save(Request $request) {
+        $request->validate([
+            "id_barang" => "unique:Barang,id_barang",
+            "nama" => "string|min:5"
+        ]);
+
         $barang = new Mbarang();
         $barang->id_barang = $request->id_barang;
         $barang->nama = $request->nama;

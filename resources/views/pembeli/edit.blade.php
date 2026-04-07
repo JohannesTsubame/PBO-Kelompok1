@@ -29,13 +29,12 @@
     <div class="form-group">
         <h2>Kelamin :</h2>
         <select name="jns_kelamin" required>
-            <option 
-                value="Male" 
-                {{old("jns_kelamin", $pembeli->jns_kelamin) == "Male" ? "Selected" : ""}}>
+            <option value="Male" {{old("jns_kelamin", $pembeli->jns_kelamin) == "Male" ? "Selected" : ""}}>
                 Male
             </option>
-            <option value="Female"
-            {{old("jns_kelamin", $pembeli->jns_kelamin) == "Female" ? "Selected" : ""}}>Female</option>
+            <option value="Female" {{old("jns_kelamin", $pembeli->jns_kelamin) == "Female" ? "Selected" : ""}}>
+                Female
+            </option>
         </select>
     </div>
 

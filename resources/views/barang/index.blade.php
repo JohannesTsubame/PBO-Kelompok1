@@ -26,7 +26,7 @@
     <thead>
         <tr>
             <th style="width:7%">ID Barang</th>
-            <th>Nama</th>
+            <th>Nama Barang</th>
             <th>Varian</th>
             <th>Harga Beli</th>
             <th>Harga Jual</th>

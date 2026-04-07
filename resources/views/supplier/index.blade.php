@@ -26,7 +26,7 @@
     <thead>
         <tr>
             <th style="width:7%">ID Supplier</th>
-            <th>Nama</th>
+            <th>Nama Supplier</th>
             <th>Alamat</th>
             <th>Kode Pos</th>
             <th>Kota</th>

@@ -26,7 +26,7 @@
     <thead>
         <tr>
             <th style="width:7%">ID Pembeli</th>
-            <th style="width: 20%">Nama</th>
+            <th style="width: 20%">Nama Pembeli</th>
             <th>Kelamin</th>
             <th>Alamat</th>
             <th>Kode Pos</th>
